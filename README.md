@@ -31,3 +31,5 @@ To conduct a structured, ethical, and thorough security evaluation, this project
 * **Password Hash Extraction (`cat /etc/shadow`):** Extracting structural cryptographic strings directly from the highly restricted system shadow database to evaluate password encryption policies.
   * *Root Account Hash Fragment:* `root:$1$/avpfBJ1$xOz8w5UF9Iv./DR9E9Lid.:14747:0:99999:7:::`
   * *Administrative User Hash Fragment:* `msfadmin:$1$XN10Zj2c$Rt/zzCW3mLtUWA.iHZjA5/:14684:0:99999:7:::`
+
+---
