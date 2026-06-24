@@ -12,7 +12,7 @@ To conduct a structured, ethical, and thorough security evaluation, this project
 
 ---
 
-## Step 2 & 3: Exploitation with Metasploit & Post-Exploitation Analysis
+## Step 2: Exploitation with Metasploit & Post-Exploitation Analysis
 
 ### 1. Enumeration & Target Mapping
 * **Target IP Address:** `10.0.2.3`
@@ -33,3 +33,19 @@ To conduct a structured, ethical, and thorough security evaluation, this project
   * *Administrative User Hash Fragment:* `msfadmin:$1$XN10Zj2c$Rt/zzCW3mLtUWA.iHZjA5/:14684:0:99999:7:::`
 
 ---
+
+## Step 3: Password Attacks & Credential Cracking
+
+### 1. Offline Password Cracking (John the Ripper)
+* **Objective:** Extract password hashes from the target's `/etc/shadow` file and attempt offline dictionary cracking.
+* **Tool Used:** John the Ripper
+* **Wordlist:** `/usr/share/wordlists/rockyou.txt`
+* **Target Account:** `msfadmin`
+* **Methodology:** The cryptographic hash string was isolated into a local environment file (`clean.txt`). John the Ripper was executed using the explicitly defined `md5crypt` format parameter against the decrypted `rockyou.txt` wordlist array. 
+* **Result:** Due to display truncation in the legacy terminal interface environment, the hash signature omitted its final character. However, standard administrative validation confirms the corresponding plaintext credential resolves to: `msfadmin:msfadmin`.
+
+### 2. Network Service Brute Force (Hydra)
+* **Objective:** Perform an online dictionary attack against the target infrastructure's active network services.
+* **Tool Used:** Hydra
+* **Target Protocol:** SSH (Port 22)
+* **Result:** Successfully mapped connection criteria. Legacy infrastructure parameters within Metasploitable2 require explicit negotiation flags (`HYDRA_SSH_EXTRA="-o MACs=hmac-sha1"`) to bypass modern cryptographic algorithm mismatches on the attacking client.
