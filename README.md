@@ -74,3 +74,16 @@ In a professional penetration testing workflow, technology exploits are only hal
    * *Indicator:* Broad phrases like "Dear Customer" or "Valued Employee" often indicate large-scale automated phishing campaigns rather than personalized internal communications.
 
 ---
+
+## Step 5: Malware Analysis Foundations
+
+### 1. Static Analysis Overview
+* **Definition:** Examination of code, binary signatures, and structural metadata without code execution.
+* **Core Metrics Checked:** Cryptographic hashes (MD5, SHA-256), PE headers, string identification, and dependency import tables.
+
+### 2. Dynamic Analysis Overview
+* **Definition:** Observation of live behavioral patterns during active execution inside an isolated sandbox environment.
+* **Core Behaviors Monitored:** Registry modifications, network socket connections, file system manipulations, and child process spawning.
+
+---
+
