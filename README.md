@@ -72,3 +72,5 @@ In a professional penetration testing workflow, technology exploits are only hal
 
 4. **Generic Salutations:**
    * *Indicator:* Broad phrases like "Dear Customer" or "Valued Employee" often indicate large-scale automated phishing campaigns rather than personalized internal communications.
+
+---
