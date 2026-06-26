@@ -49,3 +49,26 @@ To conduct a structured, ethical, and thorough security evaluation, this project
 * **Tool Used:** Hydra
 * **Target Protocol:** SSH (Port 22)
 * **Result:** Successfully mapped connection criteria. Legacy infrastructure parameters within Metasploitable2 require explicit negotiation flags (`HYDRA_SSH_EXTRA="-o MACs=hmac-sha1"`) to bypass modern cryptographic algorithm mismatches on the attacking client.
+
+---
+
+### Step 4: Social Engineering & Awareness Framework (Simulation)
+
+In a professional penetration testing workflow, technology exploits are only half the equation. Social engineering simulations test the human element of an organization's defense posture.
+
+#### Key Phishing Indicators for Employee Awareness Training:
+
+1. **Sender Address Anomalies (Spoofing & Typosquatting):**
+   * *Indicator:* The display name might say "IT Support", but the actual SMTP address points to an unrelated external domain or a slight typo variant (e.g., `support@corp-secure-login.com` instead of `support@corp.com`).
+   * *Mitigation:* Always inspect the full email headers and domain origin strings before interacting.
+
+2. **Artificial Urgency & Fear Tactics:**
+   * *Indicator:* Phishing lures frequently use high-pressure language ("Immediate Action Required", "Account Suspended in 2 Hours", "Password Expiring") to induce panic and bypass logical scrutiny.
+   * *Mitigation:* Verify out-of-band. Never use the contact channels provided inside a high-urgency email.
+
+3. **Hyperlink Deception:**
+   * *Indicator:* The visible text of a link may look legitimate, but hovering the cursor over the link reveals a completely different destination URL.
+   * *Mitigation:* Train users to utilize the "Hover Check" to inspect the structural destination domain before clicking.
+
+4. **Generic Salutations:**
+   * *Indicator:* Broad phrases like "Dear Customer" or "Valued Employee" often indicate large-scale automated phishing campaigns rather than personalized internal communications.
