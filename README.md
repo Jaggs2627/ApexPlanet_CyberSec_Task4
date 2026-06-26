@@ -87,3 +87,16 @@ In a professional penetration testing workflow, technology exploits are only hal
 
 ---
 
+## Step 6: System Hardening and Defenses
+
+### 1. Service Remediation
+* **Vulnerability Fixed:** Samba 3.0.20 Remote Code Execution
+* **Mitigation Strategy:** Execute system package updates to transition the infrastructure to Samba 4.x. Implement strict input validation checks within application configuration files.
+
+### 2. Network Security Controls (Firewalling)
+* **Strategy:** Deploy an iptables/UFW network firewall applying a strict 'Default Deny' incoming security posture.
+* **Implementation:** Explicitly restrict access to administrative ports (Port 22 SSH, Port 445 SMB) to specific authorized white-listed management IP addresses only.
+
+### 3. Attack Surface Reduction
+* **Strategy:** Conduct a service audit and remove redundant legacy daemons.
+* **Action taken:** Terminate and permanently disable high-risk unencrypted protocols (e.g., Telnet, Rlogin, FTP) to minimize avenues of entry.
